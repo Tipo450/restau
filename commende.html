@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Commande de Recettes Africaines</title>
+    <style>
+        body {
+            background-image: url("mour.webp");
+            font-family: Arial, sans-serif;
+            background-color: #fff8e7;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 20px;
+        }
+
+
+        h1 {
+            color: #d35400;
+            margin-bottom: 30px;
+        }
+
+        table {
+            width: 90%;
+            max-width: 600px;
+            border-collapse: collapse;
+            margin-bottom: 20px;
+            background: rgba(255, 255, 255, 0.85);
+            /* Fond blanc transparent */
+            backdrop-filter: blur(3px);
+            /* Optionnel : floute un peu */
+            border-radius: 10px;
+        }
+
+
+        th,
+        td {
+            padding: 12px;
+            border: 1px solid #d35400;
+            text-align: center;
+        }
+
+        th {
+            background-color: #d35400;
+            color: white;
+        }
+
+        input[type="number"] {
+            width: 60px;
+            padding: 5px;
+            border-radius: 5px;
+            border: 1px solid #ccc;
+            text-align: center;
+        }
+
+        .total {
+            font-size: 1.5em;
+            color: #d35400;
+            margin-top: 20px;
+            background: rgba(255, 255, 255, 0.85);
+            padding: 10px 20px;
+            border-radius: 10px;
+        }
+
+
+        button {
+            padding: 10px 20px;
+            border: none;
+            border-radius: 5px;
+            background-color: #d35400;
+            color: white;
+            cursor: pointer;
+            font-weight: bold;
+            margin-top: 15px;
+        }
+
+        button:hover {
+            background-color: #e67e22;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h1>Commande de Recettes Africaines</h1>
+
+    <table>
+        <thead>
+            <tr>
+                <th>Plat</th>
+                <th>Prix (FCFA)</th>
+                <th>Quantité</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>Foufou</td>
+                <td id="priceFoufou">2000</td>
+                <td><input type="number" id="qtyFoufou" value="0" min="0" onchange="updateTotal()"></td>
+            </tr>
+            <tr>
+                <td>Akpan</td>
+                <td id="priceAkpan">1500</td>
+                <td><input type="number" id="qtyAkpan" value="0" min="0" onchange="updateTotal()"></td>
+            </tr>
+            <tr>
+                <td>Ayimolou</td>
+                <td id="priceAyimolou">1800</td>
+                <td><input type="number" id="qtyAyimolou" value="0" min="0" onchange="updateTotal()"></td>
+            </tr>
+        </tbody>
+    </table>
+
+    <div class="total">
+        Total : <span id="totalPrice">0</span> FCFA
+    </div>
+
+    <button onclick="placeOrder()">Passer la commande</button>
+
+    <script>
+        const prices = {
+            Foufou: 2000,
+            Akpan: 1500,
+            Ayimolou: 1800
+        };
+
+        function updateTotal() {
+            const qtyFoufou = parseInt(document.getElementById('qtyFoufou').value) || 0;
+            const qtyAkpan = parseInt(document.getElementById('qtyAkpan').value) || 0;
+            const qtyAyimolou = parseInt(document.getElementById('qtyAyimolou').value) || 0;
+
+            const total = (qtyFoufou * prices.Foufou) + (qtyAkpan * prices.Akpan) + (qtyAyimolou * prices.Ayimolou);
+
+            document.getElementById('totalPrice').innerText = total;
+        }
+
+        function placeOrder() {
+            const qtyFoufou = parseInt(document.getElementById('qtyFoufou').value) || 0;
+            const qtyAkpan = parseInt(document.getElementById('qtyAkpan').value) || 0;
+            const qtyAyimolou = parseInt(document.getElementById('qtyAyimolou').value) || 0;
+            const total = (qtyFoufou * prices.Foufou) + (qtyAkpan * prices.Akpan) + (qtyAyimolou * prices.Ayimolou);
+
+            if (total === 0) {
+                alert("Veuillez sélectionner au moins un plat pour passer la commande.");
+            } else {
+                alert(`Merci pour votre commande !\n\nFoufou: ${qtyFoufou}\nAkpan: ${qtyAkpan}\nAyimolou: ${qtyAyimolou}\n\nTotal: ${total} FCFA`);
+            }
+        }
+
+        // Initial total
+        updateTotal();
+    </script>
+
+</body>
+
+</html>

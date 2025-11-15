@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Recettes Africaines</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #fff8e7;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 20px;
+        }
+
+        h1 {
+            color: #d35400;
+            margin-bottom: 30px;
+        }
+
+        .recipe-card {
+            border-radius: 15px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+            overflow: hidden;
+            width: 90%;
+            max-width: 600px;
+            background-color: #fff3e0;
+            margin-bottom: 30px;
+            transition: transform 0.3s;
+        }
+
+        .recipe-card img {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+        }
+
+        .recipe-content {
+            padding: 20px;
+        }
+
+        .recipe-content h2 {
+            color: #d35400;
+            margin-bottom: 15px;
+        }
+
+        .recipe-content p {
+            white-space: pre-line;
+            line-height: 1.5;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>Recettes Togolaise</h1>
+
+    <div id="recipesContainer"></div>
+
+    <script>
+        const recipes = [
+            {
+                title: "Foufou",
+                instructions: "1. Faites bouillir de l'eau.\n2. Ajoutez la farine de manioc en remuant.\n3. Continuez de mélanger jusqu'à obtenir une pâte lisse et élastique.\n4. Servez chaud avec votre sauce préférée.",
+                image: "foufou2.jpg"
+            },
+            {
+                title: "Akpan",
+                instructions: "1. Laissez fermenter le maïs ou le mil jusqu'à obtenir une pâte.\n2. Filtrez et pressez pour obtenir un lait épais.\n3. Servez frais avec un peu de sucre ou de miel.",
+                image: "Akpan1.jpg"
+            },
+            {
+                title: "Ayimolou",
+                instructions: "1. Faites cuire le riz jusqu'à ce qu'il soit tendre.\n2. Mixez avec du lait de coco et du sucre.\n3. Servez tiède ou froid selon votre préférence.",
+                image: "ayimol3.jpg"
+            }
+        ];
+
+        const container = document.getElementById('recipesContainer');
+
+        recipes.forEach(recipe => {
+            const card = document.createElement('div');
+            card.className = 'recipe-card';
+
+            card.innerHTML = `
+                <img src="${recipe.image}" alt="Image de ${recipe.title}">
+                <div class="recipe-content">
+                    <h2>${recipe.title}</h2>
+                    <p>${recipe.instructions}</p>
+                </div>
+            `;
+
+            container.appendChild(card);
+        });
+    </script>
+
+</body>
+</html>
